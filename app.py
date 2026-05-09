@@ -17,7 +17,7 @@ login_manager = LoginManager(app)
 login_manager.login_view = 'login'
 with app.app_context():
     db.create_all()
-    
+
 # --- Database Models ---
 
 class User(UserMixin, db.Model):
@@ -211,7 +211,8 @@ def update_task_status(task_id):
         return jsonify({'success': True, 'message': 'Status updated'})
     return jsonify({'success': False, 'message': 'Invalid status'}), 400
 
+with app.app_context():
+    db.create_all()
+
 if __name__ == '__main__':
-    with app.app_context():
-        db.create_all()
     app.run(debug=True)

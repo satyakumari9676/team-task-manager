@@ -15,7 +15,9 @@ app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 db = SQLAlchemy(app)
 login_manager = LoginManager(app)
 login_manager.login_view = 'login'
-
+with app.app_context():
+    db.create_all()
+    
 # --- Database Models ---
 
 class User(UserMixin, db.Model):

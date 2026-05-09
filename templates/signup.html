@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Create an Account</h2>
+        <p>Join Team Task Manager today.</p>
+        
+        <form method="POST" action="{{ url_for('signup') }}" class="auth-form" id="signupForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" required autocomplete="new-password">
+                    <button type="button" class="btn-toggle-password" id="togglePassword"><i class='bx bx-show'></i></button>
+                </div>
+                
+                <div class="password-strength-container">
+                    <div class="strength-bar-bg">
+                        <div class="strength-bar-fill" id="strengthBar"></div>
+                    </div>
+                    <span class="strength-text" id="strengthText">Too weak</span>
+                </div>
+                
+                <div class="password-rules">
+                    <div class="rule invalid" id="rule-length"><i class='bx bx-x'></i> <span>At least 8 characters</span></div>
+                    <div class="rule invalid" id="rule-upper"><i class='bx bx-x'></i> <span>One uppercase letter</span></div>
+                    <div class="rule invalid" id="rule-lower"><i class='bx bx-x'></i> <span>One lowercase letter</span></div>
+                    <div class="rule invalid" id="rule-number"><i class='bx bx-x'></i> <span>One number</span></div>
+                    <div class="rule invalid" id="rule-special"><i class='bx bx-x'></i> <span>One special char (!@#$%^&*)</span></div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="role">Role</label>
+                <select id="role" name="role">
+                    <option value="member">Team Member</option>
+                    <option value="admin">Administrator</option>
+                </select>
+            </div>
+            
+            <!-- Disabled by default via HTML attribute -->
+            <button type="submit" class="btn-primary" style="width: 100%;" id="signupBtn" disabled>Sign Up</button>
+        </form>
+        
+        <p style="margin-top: 1.5rem; font-size: 0.9rem;">
+            Already have an account? <a href="{{ url_for('login') }}">Log in here</a>.
+        </p>
+    </div>
+</div>
+{% endblock %}

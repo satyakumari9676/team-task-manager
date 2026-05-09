@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div id="dashboard-view">
+    <div class="dashboard">
+        <div class="dashboard-header">
+        <h2>Welcome back, {{ current_user.username }}! 👋</h2>
+        <p>Here is your task overview for today.</p>
+    </div>
+
+    <div class="stats-grid">
+        <div class="stat-card total">
+            <h3><i class='bx bx-list-ol'></i> Total Tasks</h3>
+            <p class="stat-number" id="statTotal">{{ total_tasks }}</p>
+        </div>
+        <div class="stat-card success">
+            <h3><i class='bx bx-check-circle'></i> Completed</h3>
+            <p class="stat-number" id="statCompleted">{{ completed_tasks }}</p>
+        </div>
+        <div class="stat-card warning">
+            <h3><i class='bx bx-time-five'></i> Pending</h3>
+            <p class="stat-number" id="statPending">{{ pending_tasks }}</p>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-panel chart-panel">
+            <h3>Task Completion</h3>
+            <div class="chart-container">
+                <svg viewBox="0 0 36 36" class="circular-chart">
+                    <!-- Background circle -->
+                    <path class="circle-bg"
+                        d="M18 2.0845
+                        a 15.9155 15.9155 0 0 1 0 31.831
+                        a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                    <!-- Foreground circle (JS updates stroke-dasharray) -->
+                    <path class="circle" id="donutChart"
+                        stroke-dasharray="0, 100"
+                        d="M18 2.0845
+                        a 15.9155 15.9155 0 0 1 0 31.831
+                        a 15.9155 15.9155 0 0 1 0 -31.831"
+                    />
+                    <text x="18" y="20.35" class="percentage" id="chartPercentage">0%</text>
+                </svg>
+            </div>
+        </div>
+
+        <div class="dashboard-panel timeline-panel">
+            <h3>Recent Activity</h3>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot bg-primary"></div>
+                    <div class="timeline-content">
+                        <h4>Logged in</h4>
+                        <p>You have successfully logged into the system.</p>
+                        <span class="time">Just now</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot bg-success"></div>
+                    <div class="timeline-content">
+                        <h4>Task Completed</h4>
+                        <p>Marked a task as Completed.</p>
+                        <span class="time">2 hours ago</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot bg-warning"></div>
+                    <div class="timeline-content">
+                        <h4>System Update</h4>
+                        <p>UI/UX was upgraded to v2.0.</p>
+                        <span class="time">Yesterday</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if current_user.role == 'admin' %}
+    <div class="recent-projects mt-4">
+        <div class="page-header" style="margin-bottom: 1rem;">
+            <h3>Recent Projects</h3>
+            <a href="{{ url_for('projects') }}" class="btn-secondary btn-sm">View All</a>
+        </div>
+        {% if recent_projects %}
+            <div class="project-grid">
+                {% for project in recent_projects %}
+                    <div class="project-card">
+                        <h3><a href="{{ url_for('project_detail', project_id=project.id) }}">{{ project.name }}</a></h3>
+                        <p>{{ project.description[:80] }}{% if project.description|length > 80 %}...{% endif %}</p>
+                        <div class="project-meta">
+                            <span><i class='bx bx-calendar'></i> {{ project.created_at.strftime('%Y-%m-%d') }}</span>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <i class='bx bx-folder-open' style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <p>No projects found. <a href="{{ url_for('projects') }}">Create one</a>.</p>
+            </div>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+</div> <!-- End dashboard-view -->
+
+<!-- Team Members View (Hidden by default, shown via JS if hash is #team) -->
+{% if current_user.role == 'admin' %}
+<div id="team-view" style="display: none;">
+    <div class="dashboard-header">
+        <h2>Team Members</h2>
+        <p>Manage and view your team's task distribution.</p>
+    </div>
+
+    <div class="project-controls">
+        <div class="search-wrapper">
+            <i class='bx bx-search'></i>
+            <input type="text" id="teamSearch" placeholder="Search members by name...">
+        </div>
+        <div class="filter-wrapper">
+            <select id="roleFilter">
+                <option value="all">All Roles</option>
+                <option value="admin">Admin</option>
+                <option value="member">Member</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- The grid will be populated by JS mock data -->
+    <div class="team-grid" id="teamGrid"></div>
+</div>
+{% endif %}
+
+{% endblock %}

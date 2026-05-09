@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="hero">
+    <h1>Manage your team's tasks seamlessly.</h1>
+    <p>A simple, powerful, and beautifully designed project management tool for your team.</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('signup') }}" class="btn-primary btn-large">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn-secondary btn-large">Login</a>
+    </div>
+</div>
+{% endblock %}
